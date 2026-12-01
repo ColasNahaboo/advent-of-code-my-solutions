@@ -7,7 +7,7 @@ I am doing this to keep learning GO, so this must be considered as "student code
 
 The code is in standard GO, with some housekeeping scripts in bash.
 
-New for 2026: I will use AI, not to solve the problems, but as a professor overseeing an exam. See details in this [reddit post](https://www.reddit.com/r/adventofcode/comments/1y9yoah/2026_how_do_you_use_ai_with_aoc/)
+New for 2026: I will use AI, not to solve the problems, but as a professor overseeing an exam. You can see the [instructions I gave my AI](docs/TEACHING-PROMPT.md) that you can reuse.
 
 ## Usage
 
