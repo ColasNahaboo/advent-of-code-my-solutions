@@ -558,7 +558,6 @@ func VPf(f string, v ...interface{}) {
 }
 
 ////// Convenience panic
-func panicf(f string, v ...interface{}) bool {
+func panicf(f string, v ...any) {
 	panic(fmt.Sprintf(f, v...))
-	return true		   // this allows to call return panicf to satisfy compiler
 }

@@ -30,13 +30,13 @@ sed -r -e "s/YYYY/$YYYY/g" -e "s/NN/${name#d}/g" -e "s/NM/${nminized}/g" \
     <../../TEMPLATES/INIT.go >"$name/$name.go"
 sed -r -e "s/YYYY/$YYYY/g" -e "s/NN/${name#d}/g" -e "s/NM/${nminized}/g" \
     <../../TEMPLATES/README-DD.md >"$name/README.md"
-touch "$name/input,,.test" "$name/example.txt" 
+touch "$name/input,,.test" "$name/example.txt" "$name/puzzle.txt"
 echo "$name" >>"$name/.gitignore"
 
 echo "Generated $name/$name.go $name/input,,.txt $name/example.txt $name/README.md in $name/"
 
 if "$maketests"; then
-    cp ../../TEMPLATES/TEST.go  "$name/${name}_test.go"
+    cp ../../TEMPLATES/INIT_test.go  "$name/${name}_test.go"
 else
-    echo "To enable tests, do: cp ../../TEMPLATES/TEST.go  $name/${name}_test.go"
+    echo "To enable tests, do: cp ../../TEMPLATES/INIT_test.go  $name/${name}_test.go"
 fi

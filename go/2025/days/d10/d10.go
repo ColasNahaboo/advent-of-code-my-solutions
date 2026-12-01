@@ -217,7 +217,7 @@ func part2withZ3Solver(lines []string) (res int) {
 		vars := []z3.Int{}
 		varnames := []string{}
 		for vx := range len(m.buttons) {
-			vname := string('a' + vx)
+			vname := string(rune('a' + vx))
 			varnames = append(varnames, vname)
 			v := ctx.IntConst(vname)
 			vars = append(vars, v)
@@ -268,7 +268,7 @@ func VPSetPartitioningEquations(eqs []SPEquation) {
 			if i > 0 {
 				fmt.Print(" + ")
 			}
-			fmt.Print(string('a' + varx))
+			fmt.Print(string(rune('a' + varx)))
 		}
 		fmt.Printf(" = %d\n", eq.rhs)
 	}

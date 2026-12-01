@@ -42,10 +42,9 @@ func part2(lines []string) (res int) {
 
 func parse(lines []string) (res []string) {
 	renum := regexp.MustCompile("-?[[:digit:]]+") // example code body, replace.
-	reline := regexp.MustCompile("^.*$")
 	for _, line := range lines {
 		ns := atoil(renum.FindAllString(line, -1))
-		m := reline.FindStringSubmatch(line)
+		res = append(res, fmt.Sprint(ns))
 	}
 	return
 }

@@ -20,7 +20,7 @@ if [[ -n $nfs ]]; then
 fi
 
 # check that all GO source files have their TEST: lines completed
-missing=$(grep '^// TEST: .*[^[:alnum:]]([[:space:]]*//.*)$' d??/*.go)
+missing=$(grep -E '^// TEST:[[:space:]]+(-1[[:space:]]+)?[-.,[:alnum:]]+[[:space:]]*$' d??/*.go)
 if [[ -n $missing ]]; then
     echo "### Warning: some TEST declarations are missing values!"
     echo "$missing"
@@ -28,13 +28,12 @@ if [[ -n $missing ]]; then
 fi
 
 for day in d??; do
-    day="${d#d}"
     # check that we will not commit the input file
-    [[ -s $day/input.txt ]] && echo "### Warning: $day/input.txt present, rename as $day-input,R1,R2.test"
-    file=$(echo $day-input,[0-9]*,[0-9]*.test)
+    [[ -s $day/input.txt ]] && echo "### Warning: $day/input.txt present, rename as $day/input,R1,R2.test"
+    file=$(echo $day/input,[0-9]*,[0-9]*.test)
     # check that we added the notes for the completed day (when input file exists)
-    if [[ -s "$file" ]] then
-       if ! grep -q "^- [*][*]d${d}[*][*][[:space:]]*[^[:space:]]" ../README.md; then
+    if [[ -s "$file" ]]; then
+       if ! grep -q "^- [*][*]${day}[*][*][[:space:]]*[^[:space:]]" ../README.md; then
            echo "### Warning: missing $day note in ../README.md"
        fi
     fi

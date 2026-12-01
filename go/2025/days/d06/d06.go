@@ -41,7 +41,7 @@ func parse1(lines []string) []Problem {
 	renum := regexp.MustCompile("[[:digit:]]+")
 	for v, line := range lines[:len(lines) - 1] { // omit the ops line
 		for p, aval := range renum.FindAllString(line, -1) {
-			VPf("Prob[%d].nums[%s] = %d\n", p, v, aval)
+			VPf("Prob[%d].nums[%d] = %s\n", p, v, aval)
 			probs[p].SetNum(v, atoi(aval))
 		}
 	}

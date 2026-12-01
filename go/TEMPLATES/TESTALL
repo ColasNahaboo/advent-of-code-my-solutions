@@ -60,10 +60,11 @@ runtest(){
         V "  TEST ${radix##*/} $opt $name == $value"
         cd "${script%%/*}" || exit 1
         # compile if needed
-        go build || { cd "$OPWD" || exit 1; continue;}
+        go build || { (( fails++ )); cd "$OPWD" || exit 1; continue;}
         if [[ -e  ${radix##*/}_test.go ]]; then
             # GO unit tests
             go test >/dev/null || {
+                (( fails++ ))
                 echo "Tests ${radix##*/}_test.go FAILED!, aborting"
                 cd "$OPWD" || exit 1; continue
             }
