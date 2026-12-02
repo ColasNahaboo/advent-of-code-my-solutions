@@ -10,6 +10,7 @@ The code is in standard GO, with some housekeeping scripts in bash.
 ## Usage
 
 - Everything below is in the `days/` sub-directory, with a sub-directory `dNN/` per day.
+- The exercise of the day text is in `days/dNN/puzzle.txt`
 - Day `NN` solutions are in program of source code `days/dNN/dNN.go`, and executable `days/dNN/dNN`
 - Run them with input data file (with suffix `.txt` or `.test`) as argument (defaults to `input.txt`).
 - The result will always be a number, alone on the last line of the output.
@@ -20,6 +21,7 @@ The code is in standard GO, with some housekeeping scripts in bash.
   - a `main` function
   - that read and preparse the input file via the function `ReadInput`
   - and depending on the presenc eof the command line option `-1`, calls either the `Part1` of `Part2` function to perform the calculations and return a number, the solution, that it prints.
+- `days/dNN/README.md` gives an overview of the way I solved it.
 
 ## Testing
 

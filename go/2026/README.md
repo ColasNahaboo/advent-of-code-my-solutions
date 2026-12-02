@@ -7,11 +7,15 @@ I am doing this to keep learning GO, so this must be considered as "student code
 
 The code is in standard GO, with some housekeeping scripts in bash.
 
-New for 2026: I will use AI, not to solve the problems, but as a professor overseeing an exam. You can see the [instructions I gave my AI](docs/TEACHING-PROMPT.md) that you can reuse.
+New for 2026:
+- I will use AI, not to solve the problems, but as a professor overseeing an exam. You can see the [instructions I gave my AI](docs/TEACHING-PROMPT.md) that you can reuse.
+- the text of the exercise is now copied in puzzle.txt.
+- the README.md of each day gives a debrief of my solution.
 
 ## Usage
 
 - Everything below is in the `days/` sub-directory, with a sub-directory `dNN/` per day.
+- The exercise of the day text is in `days/dNN/puzzle.txt`
 - Day `NN` solutions are in program of source code `days/dNN/dNN.go`, and executable `days/dNN/dNN`
 - Run them with input data file (with suffix `.txt` or `.test`) as argument (defaults to `input.txt`).
 - The result will always be a number, alone on the last line of the output.
@@ -22,6 +26,7 @@ New for 2026: I will use AI, not to solve the problems, but as a professor overs
   - a `main` function
   - that read and preparse the input file via the function `ReadInput`
   - and depending on the presenc eof the command line option `-1`, calls either the `Part1` of `Part2` function to perform the calculations and return a number, the solution, that it prints.
+- `days/dNN/README.md` gives an overview of the way I solved it.
 
 ## Testing
 
@@ -49,3 +54,4 @@ License: free of use via the [MIT License](https://en.wikipedia.org/wiki/MIT_Lic
 
 ## Day highlights
 - **d01** Easy peasy, simple warmup.
+- **d02** Simple state machine.
