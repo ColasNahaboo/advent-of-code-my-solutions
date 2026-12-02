@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# ZEDGEN: run from inside a day directory (a Zed project root).
+# Generates .zed/debug.json with one Delve debug scenario per
+# (input file, part) in this directory, for Zed's f4 debug picker.
+# Re-run after adding a new input file.
+set -euo pipefail
+
+OUT=".zed/debug.json"
+DIR="$(pwd -P)"   # always the realpath: dlv canonicalizes symlinks itself, and Go
+                  # refuses to mix /home/colas/git (symlink) with /m-home/colas/git
+
+scenarios=()
+
+add_scenario() {
+    local label="$1" part="$2" file="$3"
+    local args
+    if [[ "$part" == "1" ]]; then
+        args="[\"-1\", \"$file\"]"
+    else
+        args="[\"$file\"]"
+    fi
+    scenarios+=("
+  {
+    \"label\": \"$label\",
+    \"adapter\": \"Delve\",
+    \"request\": \"launch\",
+    \"stopOnEntry\": true,
+    \"program\": \"$DIR\",
+    \"cwd\": \"$DIR\",
+    \"args\": $args
+  }")
+}
+
+for f in *.txt *.test; do
+    [[ -e "$f" ]] || continue
+    [[ "$f" == "puzzle.txt" ]] && continue
+    add_scenario "p1 $f" 1 "$f"
+    add_scenario "p2 $f" 2 "$f"
+done
+
+[[ ${#scenarios[@]} -gt 0 ]] || { echo "no input files found"; exit 1; }
+
+mkdir -p .zed
+{
+    echo "["
+    first=1
+    for s in "${scenarios[@]}"; do
+        if [[ $first -eq 1 ]]; then
+            first=0
+        else
+            echo ","
+        fi
+        printf '%s' "$s"
+    done
+    echo "
+]"
+} > "$OUT"
+
+grep -qx '.zed' .gitignore 2>/dev/null || echo ".zed" >> .gitignore
+
+echo "Wrote $OUT with ${#scenarios[@]} scenarios"

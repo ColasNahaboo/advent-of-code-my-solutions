@@ -18,7 +18,7 @@ echo "module github.com/ColasNahaboo/advent-of-code-my-solutions/go/$year/src
 go $version
 " >"$year/days"/go.mod
 
-cp TEMPLATES/{CLEANALL,MAKEDAY,TESTALL} "$year/days"
+cp TEMPLATES/{CLEANALL,MAKEDAY,TESTALL,ZEDGEN} "$year/days"
 sed -e "s/YYYY/$year/g" <TEMPLATES/README-YYYY.md >$year/README.md
 
 echo "Generated $year/"

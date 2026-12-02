@@ -32,6 +32,7 @@ sed -r -e "s/YYYY/$YYYY/g" -e "s/NN/${name#d}/g" -e "s/NM/${nminized}/g" \
     <../../TEMPLATES/README-DD.md >"$name/README.md"
 touch "$name/input,,.test" "$name/example.txt" "$name/puzzle.txt"
 echo "$name" >>"$name/.gitignore"
+(cd "$name" && ../../../TEMPLATES/ZEDGEN > /dev/null)
 
 echo "Generated $name/$name.go $name/input,,.txt $name/example.txt $name/README.md in $name/"
 

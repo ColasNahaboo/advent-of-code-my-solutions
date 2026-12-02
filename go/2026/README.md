@@ -40,6 +40,7 @@ New for 2026:
 - `days/MAKEDAY NN` is what I used to create a new day directory.
 - `days/CLEANALL` prepares for a git commit: cleans dir, check missing info
 - Notes per day may be found in each day directory, `days/dNN` as `README.md` files, if it warrants some explanations.
+- `days/ZEDGEN` regenerates the debug menu of the zed editor to list all the poossible invocations (part 1 or part 2) on all the .txt and .test files in the dirfectory. Re-run after adding such files.
 - All solutions run under one second, unless mentioned.
 
 ## More info
