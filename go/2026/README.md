@@ -56,4 +56,5 @@ License: free of use via the [MIT License](https://en.wikipedia.org/wiki/MIT_Lic
 ## Day highlights
 - **d01** Easy peasy, simple warmup.
 - **d02** Simple state machine.
-- **d03** Simple 2D boolean board
+- **d03** Simple 2D boolean board.
+- **d04** A naive approach explodes combinatorially.
