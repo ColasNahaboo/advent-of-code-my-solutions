@@ -58,3 +58,4 @@ License: free of use via the [MIT License](https://en.wikipedia.org/wiki/MIT_Lic
 - **d02** Simple state machine.
 - **d03** Simple 2D boolean board.
 - **d04** A naive approach explodes combinatorially.
+- **d05** Simple computer with operants on the digits of numbers
