@@ -59,3 +59,4 @@ License: free of use via the [MIT License](https://en.wikipedia.org/wiki/MIT_Lic
 - **d03** Simple 2D boolean board.
 - **d04** A naive approach explodes combinatorially.
 - **d05** Simple computer with operants on the digits of numbers
+- **d06** A clever traversal of scrambled 2D coords

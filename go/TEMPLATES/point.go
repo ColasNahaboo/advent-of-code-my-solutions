@@ -523,6 +523,74 @@ func (b *Board[T]) DeleteColsAt(x, n int) {
 	b.w -= n
 }
 
+//////////// Sparse board
+
+type SBoard [T comparable] struct {
+	minx, miny, maxx, maxy int	// edges, min included, max excluded
+	m map[Point]T				// the contents as a map of T values at points
+	def T						// default value for Get
+}
+
+func MakeSBoard[T comparable](capacity ...int) *SBoard[T] {
+	var sb SBoard[T]
+	if len(capacity) > 0 {
+		sb.m = make(map[Point]T, capacity[0])
+	} else {
+		sb.m = make(map[Point]T)
+	}
+	return &sb
+}
+
+func (sb *SBoard[T]) Get(p Point) T {
+	if v, ok := sb.m[p]; ok {
+		return v
+	}
+	return sb.def
+}
+
+func (sb *SBoard[T]) GetOr(p Point, defval T) T { // return value, or provided default
+	if v, ok := sb.m[p]; ok {
+		return v
+	}
+	return defval
+}
+
+func (sb *SBoard[T]) Has(p Point) bool {
+	_, ok := sb.m[p]
+	return ok
+}
+
+func (sb *SBoard[T]) Set(p Point, v T) {
+	sb.m[p] = v
+	if p.x < sb.minx {
+		sb.minx = p.x
+	}
+	if p.y < sb.miny {
+		sb.miny = p.y
+	}
+	if p.x >= sb.maxx {
+		sb.maxx = p.x + 1
+	}
+	if p.y >= sb.maxy {
+		sb.maxy = p.y + 1
+	}
+	
+}
+
+// apply f to all cells
+func (sb *SBoard[T]) Apply (f func (sb *SBoard[T], sp Point, sv T)) {
+	for sp, sv := range sb.m {
+		f(sb, sp, sv)
+	}
+}
+
+// apply f to all cells that can collect or "map" the result into res
+// provides a closure functionality
+func (sb *SBoard[T]) Map (res any, f func (sb *SBoard[T], sp Point, sv T, res any)) {
+	for sp, sv := range sb.m {
+		f(sb, sp, sv, res)
+	}
+}
 
 /////////// BFS
 
