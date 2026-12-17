@@ -11,9 +11,20 @@ type Point struct {
 	x, y int
 }
 
+var Point0 = Point{0,0}
+
+func (p Point) String() string {
+	return fmt.Sprintf("[%d,%d]", p.x, p.y)
+}
+
 // returns a new point moved by q from p
 func (p Point) Add(q Point) Point {
 	return Point{p.x + q.x, p.y + q.y}
+}
+
+// returns a new point moved by -q from p
+func (p Point) Sub(q Point) Point {
+	return Point{p.x - q.x, p.y - q.y}
 }
 
 // vector q - p: from p to q
@@ -21,17 +32,26 @@ func (p Point) Delta(q Point) Point {
 	return Point{q.x - p.x, q.y - p.y}
 }
 
+// -p
+func (p Point) Neg() Point {
+	return Point{- p.x, - p.y}
+}
+
 // Manhattan distance
 func (p Point) ManDist(q Point) int {
 	return intAbs(q.x - p.x) + intAbs(q.y - p.y)
 }
 
-func (p Point) Mult(n int) Point {
+func (p Point) Mul(n int) Point {
 	return Point{p.x * n, p.y * n}
 }
 
 func (p Point) Div(n int) Point {
 	return Point{p.x / n, p.y / n}
+}
+
+func (p Point) IsZero() bool {
+	return p.x == 0 && p.y == 0
 }
 
 func (p Point) Equal(q Point) bool {

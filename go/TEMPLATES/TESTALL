@@ -12,8 +12,9 @@ This allows excluding all *.test files from git to avoid disclosing the input
 Or, in th Go source dNN.go put comments like:
   // TEST: [-option] input-name expected-result
 This program will then run the program for each #TEST: line, with
-day/input-name.txt as argument, expecting expected-result (a number) as the last
+day/input-name.txt as argument, expecting expected-result as the last
 line of output (so the program can print extra info before)
+Expected-result can contain letters, digits, and - _ . ,
 Nothing is printed in case of success, unless -v is used.
 Comments starting with TEST but not in the proper syntax are ignored, e.g. with
 a missing or non-numeric value.
@@ -42,11 +43,12 @@ runtest(){
     local script="$1"
     local opt name value result fails=0 radix="${script%.go}" line
     local OPWD="$PWD"
+    grep -qx '//go:build ignore' "$script" && return
     V "Running tests in $script"
     while read -r line; do
         cd "$OPWD" || exit 1
         V "line: \"$line\"" >&2
-        if [[ $line =~ ^((-[-[:alnum:]]+[[:space:]]+)*)([-.,[:alnum:]]+)[[:space:]]+(-?[[:alnum:]]+) ]]; then
+        if [[ $line =~ ^((-[-[:alnum:]]+[[:space:]]+)*)([-.,[:alnum:]]+)[[:space:]]+([-_.,[:alnum:]]+) ]]; then
             opt="${BASH_REMATCH[1]}"
             name="${BASH_REMATCH[3]}"
             value="${BASH_REMATCH[4]}"
@@ -84,7 +86,7 @@ runtest(){
         else
             V "       OK"
         fi
-    done < <(grep -oP '^[[:space:]]*//[[:space:]]*TEST:[[:space:]]*\K(-1[[:space:]]+)?[[:alnum:]][-_.[:alnum:]]*[[:space:]]+[[:alnum:]]+' "$script"; runtestfiles "$script")
+    done < <(grep -oP '^[[:space:]]*//[[:space:]]*TEST:[[:space:]]*\K(-1[[:space:]]+)?[[:alnum:]][-_.[:alnum:]]*[[:space:]]+[-_.,[:alnum:]]+' "$script"; runtestfiles "$script")
     return "$fails"
 }        
 

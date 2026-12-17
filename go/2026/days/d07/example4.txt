@@ -1,0 +1,8 @@
+A is at 1,1
+B is at 7,5
+C is +16,+6 from A
+X is between A and P
+P is between B and Q
+Q is between C and R
+R is between S and T
+T is between A and X

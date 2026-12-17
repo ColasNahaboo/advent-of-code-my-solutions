@@ -308,94 +308,14 @@ func LineBlocks(lines []string) (blocks [][]string) {
 
 ////// Slice utils (maybe now obsoleted by the slices package)
 
-func prependInt(x []int, y int) []int {
-    x = append(x, 0)
-    copy(x[1:], x)
-    x[0] = y
-    return x
-}
-
-func insertInt(list []int, i, v int) []int {
-	l := make([]int, len(list)+1)
-    copy(l[:i], list[:i])
-	l[i] = v
-	if i < len(list) {
-		copy(l[i+1:], list[i:])
-	}
-    return l
-}
-
-func indexOfInt(list []int, number int) (int) {
-   for i, v := range list {
-       if number == v {
-           return i
-       }
-   }
-   return -1    //not found.
-}
-
-// safe delete, keeps list order
-func deleteOrderInt(list []int, number int) ([]int, bool) {
-   for i, v := range list {
-       if number == v {
-		   l := make([]int, len(list) - 1)
-		   copy(l, list[:i])
-		   copy(l[i:], list[i+1:])
-		   return l, true   // Truncate slice.
-       }
-   }
-   return list, false    // not found.
-}
-
-// safe delete, does not keep list order (faster)
-func deleteInt(list []int, number int) ([]int, bool) {
-	l := make([]int, len(list))
-	copy(l, list)
-	return deleteFastInt(l, number)
-}
-
-// fastest delete, does not keep list order
-// Should not be used if other slices point to list
-func deleteFastInt(list []int, number int) ([]int, bool) {
-   for i, v := range list {
-       if number == v {
-		   list[i] = list[len(list) - 1] // Copy last elt to index i.
-		   return list[:len(list)-1], true   // Truncate slice.
-       }
-   }
-   return list, false    // not found.
-}
-
-func sliceIntEquals(l1, l2 []int) bool {
-	if len(l1) != len(l2) {
-		return false
-	}
-	for i, v := range l1 {
-       if v != l2[i] {
-           return false
-       }
-   }
-	return true
-}
-
-func MakeEnumInt(from, n int) (enum []int) {
-	for i := range n {
-		enum = append(enum, from + i)
-	}
-	return
-}	
-
-// Generic versions
-
-func prependElt[T comparable](list []T, elt T) []T {
+func PrependElt[T comparable](list []T, elt T) []T {
     list = append(list, *new(T))
     copy(list[1:], list)
     list[0] = elt
     return list
 }
 
-
-func insertElt[T comparable](list []T, i int, elt T) []T {
+func InsertElt[T comparable](list []T, i int, elt T) []T {
 	l := make([]T, len(list)+1)
     copy(l[:i], list[:i])
 	l[i] = elt
@@ -403,6 +323,14 @@ func insertElt[T comparable](list []T, i int, elt T) []T {
 		copy(l[i+1:], list[i:])
 	}
     return l
+}
+
+// append only if not already in list
+func AppendUniqueElt[T comparable](list []T, elt T) []T {
+	if list != nil && IndexOf(list, elt) != -1 {
+		return list
+	}
+    return append(list, elt)
 }
 
 func IndexOf[T comparable](collection []T, elt T) int {
@@ -415,7 +343,7 @@ func IndexOf[T comparable](collection []T, elt T) int {
 }
 
 // safe delete, keeps list order
-func deleteOrderElt[T comparable](list []T, elt T) ([]T, bool) {
+func DeleteOrderElt[T comparable](list []T, elt T) ([]T, bool) {
    for i, v := range list {
        if elt == v {
 		   l := make([]T, len(list) - 1)
@@ -428,15 +356,15 @@ func deleteOrderElt[T comparable](list []T, elt T) ([]T, bool) {
 }
 
 // safe delete, does not keep list order (faster)
-func deleteElt[T comparable](list []T, elt T) ([]T, bool) {
+func DeleteElt[T comparable](list []T, elt T) ([]T, bool) {
 	l := make([]T, len(list))
 	copy(l, list)
-	return deleteFastElt(l, elt)
+	return DeleteFastElt(l, elt)
 }
 
 // fastest delete, does not keep list order
 // Should not be used if other slices point to list
-func deleteFastElt[T comparable](list []T, elt T) ([]T, bool) {
+func DeleteFastElt[T comparable](list []T, elt T) ([]T, bool) {
    for i, v := range list {
        if elt == v {
 		   list[i] = list[len(list) - 1] // Copy last elt to index i.
@@ -446,7 +374,7 @@ func deleteFastElt[T comparable](list []T, elt T) ([]T, bool) {
    return list, false			// could not find it
 }
 
-func sliceEquals[T comparable](a []T, b []T) bool {
+func SliceEquals[T comparable](a []T, b []T) bool {
 	if len(a) != len(b) {
 		return false
 	}
@@ -461,7 +389,7 @@ func sliceEquals[T comparable](a []T, b []T) bool {
 // resize functions
 // Reminder: truncating s to l is done by s = s[:l]
 
-// Extends slice to a lengthl, returning a potentially new slice
+// Extends slice to a length l, returning a potentially new slice
 // ex: slice = SliceExtend[int](slice, 234)
 func SliceExtend[T any](s []T, l int) []T {
 	if d := l - len(s); d > 0 {
@@ -555,6 +483,12 @@ func VPf(f string, v ...interface{}) {
 	if verbose {
 		fmt.Printf(f, v...)
 	}
+}
+
+////// Convenience function: S(object) → object.String()
+
+func S(o fmt.Stringer) string {
+	return o.String()
 }
 
 ////// Convenience panic

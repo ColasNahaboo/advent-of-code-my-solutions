@@ -1,0 +1,7 @@
+A is at 1,1
+B is at 7,5
+C is +16,+6 from A
+SHOVEL is between C and B
+X is between A and P
+P is between B and Q
+Q is between C and X

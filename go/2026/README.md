@@ -60,3 +60,4 @@ License: free of use via the [MIT License](https://en.wikipedia.org/wiki/MIT_Lic
 - **d04** A naive approach explodes combinatorially.
 - **d05** Simple computer with operants on the digits of numbers
 - **d06** A clever traversal of scrambled 2D coords
+- **d07** A set of linear equations, I created a simple solver for them.
